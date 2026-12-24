@@ -18,3 +18,6 @@ Built with Muse (Percy).
 ## New in v2
 Cable & breaker sizing, motor current (DOL / star-delta), transformer sizing, share + LinkedIn buttons.
 Live: https://mobarri.github.io/electrical-calculators/
+
+## v3
+Cable derating factors (temperature/grouping/installation), battery sizing, UPS sizing, generator sizing, print/PDF result on every calculator.
