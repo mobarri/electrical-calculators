@@ -1,38 +1,35 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Electrical Calculators | حاسبات كهربائية</title>
-<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;background:#0b1220;color:#e2e8f0}h1{color:#facc15}.card{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:16px;margin:14px 0}label{display:block;margin:8px 0 4px;color:#94a3b8}input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;box-sizing:border-box}button{margin-top:12px;padding:11px 18px;border:0;border-radius:8px;background:#16a34a;color:#fff;cursor:pointer;font-weight:600}.out{margin-top:12px;background:#052e16;padding:12px;border-radius:8px;white-space:pre-line}</style></head>
-<body><h1>⚡ Electrical Calculators</h1><p>حاسبات كهربائية — by Mohammed Abdelmoniem</p>
+<meta name="description" content="Free electrical calculators: power, voltage drop, cable sizing, motor current, transformer sizing, power factor correction.">
+<style>:root{--bg:#0b1220;--card:#111827;--text:#e2e8f0;--muted:#94a3b8;--in:#0f172a;--bd:#334155}body.light{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#475569;--in:#fff;--bd:#cbd5e1}body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;background:var(--bg);color:var(--text)}h1{color:#eab308}.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}label{display:block;margin:8px 0 4px;color:var(--muted)}input,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--bd);background:var(--in);color:var(--text);box-sizing:border-box}button{margin-top:12px;padding:11px 18px;border:0;border-radius:8px;background:#16a34a;color:#fff;cursor:pointer;font-weight:600}.out{margin-top:12px;background:#052e16;color:#dcfce7;padding:12px;border-radius:8px;white-space:pre-line}.top{display:flex;gap:8px;flex-wrap:wrap}.top button{background:#334155}</style></head>
+<body><div class="top"><button onclick="shareSite()">Share | مشاركة</button><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://mobarri.github.io/electrical-calculators/" target="_blank"><button>LinkedIn</button></a></div>
+<h1>⚡ <span data-en="Electrical Calculators" data-ar="حاسبات كهربائية">Electrical Calculators</span></h1><p>by Mohammed Abdelmoniem</p>
 
-<div class="card"><h2>1) Power & Current | القدرة والتيار</h2>
-<label>System</label><select id="sys"><option value="3">3-phase</option><option value="1">1-phase</option></select>
-<label>Voltage V (line for 3-phase)</label><input id="v" type="number" value="400">
-<label>Current A</label><input id="i" type="number" value="100">
-<label>Power factor</label><input id="pf" type="number" step="0.01" value="0.85">
-<button onclick="power()">Calculate</button><div class="out" id="o1"></div></div>
+<div class="card"><h2>Power & Current | القدرة والتيار</h2><label>System</label><select id="sys"><option value="3">3-phase</option><option value="1">1-phase</option></select><label>Voltage V</label><input id="v" type="number" value="400"><label>Current A</label><input id="i" type="number" value="100"><label>PF</label><input id="pf" type="number" step="0.01" value="0.85"><button onclick="power()">Calculate</button><div class="out" id="o1"></div></div>
 
-<div class="card"><h2>2) Voltage Drop | هبوط الجهد</h2>
-<label>System</label><select id="vsys"><option value="3">3-phase</option><option value="1">1-phase</option></select>
-<label>Voltage V</label><input id="vv" type="number" value="400">
-<label>Current A</label><input id="vi" type="number" value="100">
-<label>Length m (one way)</label><input id="vl" type="number" value="100">
-<label>Cable size mm²</label><input id="va" type="number" value="50">
-<label>Material</label><select id="vm"><option value="0.0175">Copper</option><option value="0.028">Aluminium</option></select>
-<button onclick="vdrop()">Calculate</button><div class="out" id="o2"></div></div>
+<div class="card"><h2>Voltage Drop | هبوط الجهد</h2><label>System</label><select id="vsys"><option value="3">3-phase</option><option value="1">1-phase</option></select><label>Voltage V</label><input id="vv" type="number" value="400"><label>Current A</label><input id="vi" type="number" value="100"><label>Length m</label><input id="vl" type="number" value="100"><label>Cable mm²</label><input id="va" type="number" value="50"><label>Material</label><select id="vm"><option value="0.0175">Copper</option><option value="0.028">Aluminium</option></select><button onclick="vdrop()">Calculate</button><div class="out" id="o2"></div></div>
 
-<div class="card"><h2>3) Power Factor Correction | تحسين معامل القدرة</h2>
-<label>Load kW</label><input id="kw" type="number" value="200">
-<label>Current PF</label><input id="pf1" type="number" step="0.01" value="0.8">
-<label>Target PF</label><input id="pf2" type="number" step="0.01" value="0.95">
-<button onclick="pfc()">Calculate</button><div class="out" id="o3"></div></div>
+<div class="card"><h2>Cable & Breaker Sizing | مقاس الكابل والقاطع</h2><label>Load kW</label><input id="ckw" type="number" value="50"><label>Voltage V (3-phase)</label><input id="cv" type="number" value="400"><label>PF</label><input id="cpf" type="number" step="0.01" value="0.85"><button onclick="cable()">Calculate</button><div class="out" id="o4"></div></div>
 
-<p><small>Quick estimates only — verify against SEC/SBC codes and manufacturer data.</small></p>
+<div class="card"><h2>Motor Current | تيار المحرك</h2><label>Motor kW</label><input id="mkw" type="number" value="15"><label>Voltage V (3-phase)</label><input id="mv" type="number" value="400"><label>PF</label><input id="mpf" type="number" step="0.01" value="0.85"><label>Efficiency %</label><input id="meff" type="number" value="90"><button onclick="motor()">Calculate</button><div class="out" id="o5"></div></div>
+
+<div class="card"><h2>Transformer Sizing | مقاس المحول</h2><label>Total load kW</label><input id="tkw" type="number" value="400"><label>PF</label><input id="tpf" type="number" step="0.01" value="0.85"><label>Demand factor</label><input id="tdf" type="number" step="0.01" value="0.8"><button onclick="trans()">Calculate</button><div class="out" id="o6"></div></div>
+
+<div class="card"><h2>Power Factor Correction | تحسين معامل القدرة</h2><label>Load kW</label><input id="kw" type="number" value="200"><label>Current PF</label><input id="pf1" type="number" step="0.01" value="0.8"><label>Target PF</label><input id="pf2" type="number" step="0.01" value="0.95"><button onclick="pfc()">Calculate</button><div class="out" id="o3"></div></div>
+
+<p><small>Quick estimates only — verify against SEC/SBC codes, derating, installation method and manufacturer data.</small></p>
 <script>
-const n=id=>parseFloat(document.getElementById(id).value)||0;
-function power(){let k=n('sys')==3?Math.sqrt(3):1,s=k*n('v')*n('i')/1000,p=s*n('pf'),q=Math.sqrt(Math.max(s*s-p*p,0));
-o1.textContent=`Apparent power S = ${s.toFixed(2)} kVA\nActive power P = ${p.toFixed(2)} kW\nReactive power Q = ${q.toFixed(2)} kVAr`}
-function vdrop(){let r=n('vm')*n('vl')/n('va'),k=n('vsys')==3?Math.sqrt(3):2,d=k*n('vi')*r;
-o2.textContent=`Resistance per conductor = ${r.toFixed(4)} Ω\nVoltage drop = ${d.toFixed(2)} V (${(d/n('vv')*100).toFixed(2)}%)`}
-function pfc(){let q=n('kw')*(Math.tan(Math.acos(n('pf1')))-Math.tan(Math.acos(n('pf2'))));
-o3.textContent=`Capacitor needed ≈ ${q.toFixed(1)} kVAr`}
-power();vdrop();pfc();
+const n=id=>parseFloat(document.getElementById(id).value)||0;function shareSite(){let d={title:'Electrical Calculators',text:'Free electrical calculators ⚡',url:location.href};navigator.share?navigator.share(d):navigator.clipboard.writeText(location.href).then(()=>alert('Link copied'))}
+function power(){let k=n('sys')==3?Math.sqrt(3):1,s=k*n('v')*n('i')/1000,p=s*n('pf'),q=Math.sqrt(Math.max(s*s-p*p,0));o1.textContent=`S = ${s.toFixed(2)} kVA\nP = ${p.toFixed(2)} kW\nQ = ${q.toFixed(2)} kVAr`}
+function vdrop(){let r=n('vm')*n('vl')/n('va'),k=n('vsys')==3?Math.sqrt(3):2,d=k*n('vi')*r;o2.textContent=`Drop = ${d.toFixed(2)} V (${(d/n('vv')*100).toFixed(2)}%)`}
+const cables=[[1.5,15],[2.5,21],[4,28],[6,36],[10,50],[16,66],[25,83],[35,103],[50,125],[70,160],[95,195],[120,225],[150,260],[185,300],[240,355],[300,410]];
+const breakers=[6,10,16,20,25,32,40,50,63,80,100,125,160,200,250,315,400];
+function cable(){let i=n('ckw')*1000/(Math.sqrt(3)*n('cv')*n('cpf')),design=i*1.25,c=cables.find(x=>x[1]>=design)||cables.at(-1),b=breakers.find(x=>x>=i)||400;
+o4.textContent=`Load current = ${i.toFixed(1)} A\nDesign current (×1.25) = ${design.toFixed(1)} A\nSuggested cable ≈ ${c[0]} mm² Cu (check derating/voltage drop)\nSuggested breaker ≈ ${b} A`}
+function motor(){let i=n('mkw')*1000/(Math.sqrt(3)*n('mv')*n('mpf')*(n('meff')/100));
+o5.textContent=`Full-load current ≈ ${i.toFixed(1)} A\nDOL starting ≈ ${(i*6).toFixed(0)}–${(i*7).toFixed(0)} A\nStar-delta starting ≈ ${(i*2).toFixed(0)}–${(i*2.3).toFixed(0)} A\nOverload setting ≈ ${i.toFixed(1)} A`}
+function trans(){let kva=n('tkw')*n('tdf')/n('tpf'),sizes=[100,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500],s=sizes.find(x=>x>=kva*1.2)||2500;
+o6.textContent=`Demand = ${(n('tkw')*n('tdf')).toFixed(0)} kW = ${kva.toFixed(0)} kVA\nWith 20% spare ≈ ${(kva*1.2).toFixed(0)} kVA\nSuggested transformer ≈ ${s} kVA (loading ${(kva/s*100).toFixed(0)}%)`}
+function pfc(){let q=n('kw')*(Math.tan(Math.acos(n('pf1')))-Math.tan(Math.acos(n('pf2'))));o3.textContent=`Capacitor needed ≈ ${q.toFixed(1)} kVAr`}
+power();vdrop();cable();motor();trans();pfc();
 </script></body></html>

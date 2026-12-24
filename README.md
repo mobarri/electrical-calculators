@@ -14,3 +14,7 @@ Open `index.html` in any browser. No install, works offline. Arabic + English la
 > Quick engineering estimates — always verify against local codes (SEC/SBC), cable manufacturer data and project specs before installation.
 
 Built with Muse (Percy).
+
+## New in v2
+Cable & breaker sizing, motor current (DOL / star-delta), transformer sizing, Arabic/English toggle, dark/light mode, saved inputs, share + LinkedIn buttons.
+Live: https://mobarri.github.io/electrical-calculators/
