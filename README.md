@@ -21,3 +21,6 @@ Live: https://mobarri.github.io/electrical-calculators/
 
 ## v3
 Cable derating factors (temperature/grouping/installation), battery sizing, UPS sizing, generator sizing, print/PDF result on every calculator.
+
+## v4
+Standard voltage dropdowns (110/120/220/230/240/380/400/415/480/690 V) with free custom entry, and power unit selection (W/kW/MW/hp) with automatic conversion.
