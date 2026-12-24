@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrical Calculators | حاسبات كهربائية</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;background:#0b1220;color:#e2e8f0}h1{color:#facc15}.card{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:16px;margin:14px 0}label{display:block;margin:8px 0 4px;color:#94a3b8}input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;box-sizing:border-box}button{margin-top:12px;padding:11px 18px;border:0;border-radius:8px;background:#16a34a;color:#fff;cursor:pointer;font-weight:600}.out{margin-top:12px;background:#052e16;padding:12px;border-radius:8px;white-space:pre-line}</style></head>
+<body><h1>⚡ Electrical Calculators</h1><p>حاسبات كهربائية — by Mohammed Abdelmoniem</p>
+
+<div class="card"><h2>1) Power & Current | القدرة والتيار</h2>
+<label>System</label><select id="sys"><option value="3">3-phase</option><option value="1">1-phase</option></select>
+<label>Voltage V (line for 3-phase)</label><input id="v" type="number" value="400">
+<label>Current A</label><input id="i" type="number" value="100">
+<label>Power factor</label><input id="pf" type="number" step="0.01" value="0.85">
+<button onclick="power()">Calculate</button><div class="out" id="o1"></div></div>
+
+<div class="card"><h2>2) Voltage Drop | هبوط الجهد</h2>
+<label>System</label><select id="vsys"><option value="3">3-phase</option><option value="1">1-phase</option></select>
+<label>Voltage V</label><input id="vv" type="number" value="400">
+<label>Current A</label><input id="vi" type="number" value="100">
+<label>Length m (one way)</label><input id="vl" type="number" value="100">
+<label>Cable size mm²</label><input id="va" type="number" value="50">
+<label>Material</label><select id="vm"><option value="0.0175">Copper</option><option value="0.028">Aluminium</option></select>
+<button onclick="vdrop()">Calculate</button><div class="out" id="o2"></div></div>
+
+<div class="card"><h2>3) Power Factor Correction | تحسين معامل القدرة</h2>
+<label>Load kW</label><input id="kw" type="number" value="200">
+<label>Current PF</label><input id="pf1" type="number" step="0.01" value="0.8">
+<label>Target PF</label><input id="pf2" type="number" step="0.01" value="0.95">
+<button onclick="pfc()">Calculate</button><div class="out" id="o3"></div></div>
+
+<p><small>Quick estimates only — verify against SEC/SBC codes and manufacturer data.</small></p>
+<script>
+const n=id=>parseFloat(document.getElementById(id).value)||0;
+function power(){let k=n('sys')==3?Math.sqrt(3):1,s=k*n('v')*n('i')/1000,p=s*n('pf'),q=Math.sqrt(Math.max(s*s-p*p,0));
+o1.textContent=`Apparent power S = ${s.toFixed(2)} kVA\nActive power P = ${p.toFixed(2)} kW\nReactive power Q = ${q.toFixed(2)} kVAr`}
+function vdrop(){let r=n('vm')*n('vl')/n('va'),k=n('vsys')==3?Math.sqrt(3):2,d=k*n('vi')*r;
+o2.textContent=`Resistance per conductor = ${r.toFixed(4)} Ω\nVoltage drop = ${d.toFixed(2)} V (${(d/n('vv')*100).toFixed(2)}%)`}
+function pfc(){let q=n('kw')*(Math.tan(Math.acos(n('pf1')))-Math.tan(Math.acos(n('pf2'))));
+o3.textContent=`Capacitor needed ≈ ${q.toFixed(1)} kVAr`}
+power();vdrop();pfc();
+</script></body></html>
